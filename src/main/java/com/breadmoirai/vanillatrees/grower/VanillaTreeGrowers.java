@@ -1,6 +1,6 @@
 package com.breadmoirai.vanillatrees.grower;
 
-import com.breadmoirai.vanillatrees.grower.v26_3.VanillaTreeGrowersImpl;
+import com.breadmoirai.vanillatrees.grower.v26_4.VanillaTreeGrowersImpl;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.grower.TreeGrower;
 

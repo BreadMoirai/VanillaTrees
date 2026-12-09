@@ -1,5 +1,5 @@
 //? if <26.3 {
-/*package com.breadmoirai.vanillatrees.grower.v26_3;
+/*package com.breadmoirai.vanillatrees.grower.v26_4;
 
 import com.breadmoirai.vanillatrees.grower.VanillaTreeGrowers;
 import net.minecraft.core.registries.Registries;

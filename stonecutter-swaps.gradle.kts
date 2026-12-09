@@ -2,6 +2,10 @@
 // identifiers; each entry maps them to the name used by `sc.current.parsed >= version`.
 // Versioned package names are chained: each entry renames the previous lower bound's package.
 extra["swaps"] = mapOf(
+    // 26.4 dropped the leading String name from the TreeGrower constructors.
+    "26.4" to mapOf(
+        "vanillatrees.grower.v26_3" to "vanillatrees.grower.v26_4",
+    ),
     // 26.3 reworked worldgen (ConfiguredFeature -> Feature, new TreeGrower constructors) and added a
     // BonemealSource parameter to performBonemeal.
     "26.3" to mapOf(
