@@ -139,3 +139,17 @@ jobs:
           java: 25
           dependencies: |
             fabric-api
+
+      - name: Publish 26.4
+        uses: BreadMoirai/mc-publish@master
+        with:
+          modrinth-token: ${{ secrets.M_TOKEN }}
+          files: build/libs/${{ env.MOD_VERSION }}/vanilla-trees-${{ env.MOD_VERSION }}+26.4*.jar
+          name: "${{ env.MOD_VERSION }}+26.4"
+          version: "${{ env.MOD_VERSION }}+26.4"
+          version-type: release
+          loaders: fabric
+          game-versions: "26.4"
+          java: 25
+          dependencies: |
+            fabric-api
