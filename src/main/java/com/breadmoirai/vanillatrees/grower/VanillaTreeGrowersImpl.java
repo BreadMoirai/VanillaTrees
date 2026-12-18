@@ -1,9 +1,7 @@
-//? if >=26.4 {
-package com.breadmoirai.vanillatrees.grower.v26_4;
+package com.breadmoirai.vanillatrees.grower;
 
-import com.breadmoirai.vanillatrees.grower.VanillaTreeGrowers;
+import com.breadmoirai.vanillatrees.Ids;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedList;
@@ -16,9 +14,13 @@ import java.util.Map;
 
 import static java.util.Map.entry;
 
-// Mirrors TreeGrower's static initialiser (weights included). Grower names are namespaced because the
-// TreeGrower constructor registers each name into TreeGrower's codec map, and the vanilla names would
-// clobber vanilla's own growers there.
+/**
+ * Mirrors TreeGrower's static initialiser (weights included). Grower names are namespaced because
+ * the TreeGrower constructor registers each name into TreeGrower's codec map, and the vanilla
+ * names would clobber vanilla's own growers there.
+ *
+ * @since 26.4
+ */
 public class VanillaTreeGrowersImpl implements VanillaTreeGrowers {
    private static final ResourceKey<Feature> OAK_TREE = feature("oak");
    private static final ResourceKey<Feature> OAK_BEES_005 = feature("oak_bees_005");
@@ -71,7 +73,7 @@ public class VanillaTreeGrowersImpl implements VanillaTreeGrowers {
    );
 
    private static ResourceKey<Feature> feature(String id) {
-      return ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath("vanilla-trees", id));
+      return ResourceKey.create(Registries.FEATURE, Ids.of(id));
    }
 
    @Override
@@ -84,4 +86,3 @@ public class VanillaTreeGrowersImpl implements VanillaTreeGrowers {
       return BY_BLOCK.get(block);
    }
 }
-//?}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "vanilla-trees-testmod",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "Vanilla Trees Testmod",
   "environment": "*",
   "entrypoints": {

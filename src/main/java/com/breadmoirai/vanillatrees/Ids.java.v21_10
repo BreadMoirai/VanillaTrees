@@ -1,0 +1,17 @@
+package com.breadmoirai.vanillatrees;
+
+import net.minecraft.resources.ResourceLocation;
+
+/**
+ * Identifiers in this mod's namespace. {@code ResourceLocation} was renamed {@code Identifier} in 1.21.11.
+ *
+ * @since 1.21.10
+ */
+public final class Ids {
+   private Ids() {
+   }
+
+   public static ResourceLocation of(String path) {
+      return ResourceLocation.fromNamespaceAndPath("vanilla-trees", path);
+   }
+}

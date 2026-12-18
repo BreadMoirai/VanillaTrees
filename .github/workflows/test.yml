@@ -23,3 +23,6 @@ jobs:
 
       - name: Run Game Tests
         run: bash ./gradlew runGameTest
+
+      - name: Verify Version Variants
+        run: bash ./gradlew verifyVariants
