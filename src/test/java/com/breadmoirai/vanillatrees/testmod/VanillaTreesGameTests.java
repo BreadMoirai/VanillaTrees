@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 /**
  * Server game tests for VanillaTrees. The mod redirects sapling/azalea growth to its own
  * vanilla tree features (namespace {@code vanilla-trees}) when a dispenser is adjacent or the
- * gamerule is set. Tests run headless via {@code runGameTest} on every supported MC version.
+ * config is set. Tests run headless via {@code runGameTest} on every supported MC version.
  *
  * <p>Tier 1 verifies the mixins fire and growth still works. Tier 2 ships a datapack
  * (versions/<v>/src/test/resources) that overrides the vanilla {@code minecraft:acacia} feature with a
@@ -32,17 +32,17 @@ public class VanillaTreesGameTests {
    // --- Tier 1: the mixins fire and growth happens -------------------------------------------
 
    @GameTest(skyAccess = true)
-   public void acaciaGrowsWithAlwaysGamerule(GameTestHelper helper) {
+   public void acaciaGrowsWithAlwaysConfig(GameTestHelper helper) {
       ServerLevel level = helper.getLevel();
-      VanillaTrees.GAME_RULES.setAlways(level, true);            // force the "always" path
-      VanillaTrees.GAME_RULES.setDispenserForced(level, false);  // ensure growth is due to the gamerule, not a dispenser
+      VanillaTrees.CONFIG.setAlways(true);            // force the "always" path
+      VanillaTrees.CONFIG.setDispenserForced(false);  // ensure growth is due to the config, not a dispenser
 
       helper.setBlock(DIRT, Blocks.DIRT);
       helper.setBlock(SAPLING, Blocks.ACACIA_SAPLING.defaultBlockState().setValue(BlockStateProperties.STAGE, 1));
       growSapling(helper, SAPLING);
 
       if (!hasBlock(helper, Blocks.ACACIA_LOG)) {
-         helper.fail("acacia tree did not grow with the always-gamerule");
+         helper.fail("acacia tree did not grow with the always config");
       }
       helper.succeed();
    }
@@ -50,8 +50,8 @@ public class VanillaTreesGameTests {
    @GameTest(skyAccess = true)
    public void azaleaGrowsNextToDispenser(GameTestHelper helper) {
       ServerLevel level = helper.getLevel();
-      VanillaTrees.GAME_RULES.setAlways(level, false);
-      VanillaTrees.GAME_RULES.setDispenserForced(level, true);
+      VanillaTrees.CONFIG.setAlways(false);
+      VanillaTrees.CONFIG.setDispenserForced(true);
 
       helper.setBlock(DIRT, Blocks.DIRT);
       helper.setBlock(DISPENSER, Blocks.DISPENSER);
@@ -69,8 +69,8 @@ public class VanillaTreesGameTests {
    @GameTest(skyAccess = true)
    public void defaultGrowthUsesDatapackFeature(GameTestHelper helper) {
       ServerLevel level = helper.getLevel();
-      VanillaTrees.GAME_RULES.setAlways(level, false);
-      VanillaTrees.GAME_RULES.setDispenserForced(level, true); // no dispenser placed, so this path is not triggered
+      VanillaTrees.CONFIG.setAlways(false);
+      VanillaTrees.CONFIG.setDispenserForced(true); // no dispenser placed, so this path is not triggered
 
       helper.setBlock(DIRT, Blocks.DIRT);
       helper.setBlock(SAPLING, Blocks.ACACIA_SAPLING.defaultBlockState().setValue(BlockStateProperties.STAGE, 1));
@@ -89,8 +89,8 @@ public class VanillaTreesGameTests {
    @GameTest(skyAccess = true)
    public void dispenserBypassesDatapackOverride(GameTestHelper helper) {
       ServerLevel level = helper.getLevel();
-      VanillaTrees.GAME_RULES.setAlways(level, false);
-      VanillaTrees.GAME_RULES.setDispenserForced(level, true);
+      VanillaTrees.CONFIG.setAlways(false);
+      VanillaTrees.CONFIG.setDispenserForced(true);
 
       helper.setBlock(DIRT, Blocks.DIRT);
       helper.setBlock(DISPENSER, Blocks.DISPENSER);
@@ -133,7 +133,7 @@ public class VanillaTreesGameTests {
          if (!(state.getBlock() instanceof AzaleaBlock azalea)) {
             return; // azalea consumed -> a tree grew
          }
-         AzaleaBonemeal.INSTANCE.performBonemeal(azalea, level, random, abs, state);
+         AzaleaBonemeal.performBonemeal(azalea, level, random, abs, state);
       }
    }
 

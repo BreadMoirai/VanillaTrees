@@ -19,10 +19,10 @@ public class AzaleaBlockMixin {
 
    @Redirect(at = @At(value = "FIELD", target = "Lnet/minecraft/world/level/block/grower/TreeGrower;AZALEA:Lnet/minecraft/world/level/block/grower/TreeGrower;"), method = "performBonemeal")
    public TreeGrower replaceGenerator(ServerLevel level, RandomSource random, BlockPos pos) {
-      if (VanillaTrees.GAME_RULES.isAlways(level)) {
+      if (VanillaTrees.CONFIG.isAlways()) {
          return VanillaTreeGrowers.INSTANCE.azalea();
       }
-      if (VanillaTrees.GAME_RULES.isDispenserForced(level)) {
+      if (VanillaTrees.CONFIG.isDispenserForced()) {
          for (Direction direction : Direction.values()) {
             BlockPos adjacentPos = pos.relative(direction);
             BlockState adjacentState = level.getBlockState(adjacentPos);

@@ -22,10 +22,10 @@ public class SaplingBlockMixin {
       // one added by a newer MC version) - fall through to the block's own grower rather than NPE.
       TreeGrower vanilla = VanillaTreeGrowers.INSTANCE.forBlock(sapling);
       if (vanilla != null) {
-         if (VanillaTrees.GAME_RULES.isAlways(level)) {
+         if (VanillaTrees.CONFIG.isAlways()) {
             return vanilla;
          }
-         if (VanillaTrees.GAME_RULES.isDispenserForced(level)) {
+         if (VanillaTrees.CONFIG.isDispenserForced()) {
             for (Direction direction : Direction.values()) {
                BlockPos adjacentPos = pos.relative(direction);
                BlockState adjacentState = level.getBlockState(adjacentPos);
