@@ -153,7 +153,9 @@ jobs:
           version: "${{ env.MOD_VERSION }}+26.4"
           version-type: release
           loaders: fabric
-          game-versions: "26.4"
+          game-versions: |
+            26.4
+            26.4.1
           java: 25
           dependencies: |
             fabric-api
